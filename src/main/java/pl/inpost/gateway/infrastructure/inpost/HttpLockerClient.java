@@ -9,7 +9,7 @@ import pl.inpost.gateway.infrastructure.inpost.dto.InPostPointsResponse;
 import java.net.URI;
 import java.util.function.Function;
 
-@Component
+@Component("httpLockerClient")
 class HttpLockerClient implements LockerClient {
 
     private final RestClient restClient;
