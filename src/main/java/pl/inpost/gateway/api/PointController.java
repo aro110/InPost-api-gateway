@@ -1,0 +1,31 @@
+package pl.inpost.gateway.api;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import pl.inpost.gateway.application.PointQueryService;
+import pl.inpost.gateway.api.model.PointsResponse;
+
+@Validated
+@RestController
+@RequestMapping("/api/v1/points")
+class PointController {
+
+    private final PointQueryService pointQueryService;
+
+    PointController(PointQueryService pointQueryService) {
+        this.pointQueryService = pointQueryService;
+    }
+
+    @GetMapping
+    PointsResponse getPoints(
+            @RequestParam(defaultValue = "1") @Min(1) int page,
+            @RequestParam(defaultValue = "25") @Min(1) @Max(100) int perPage
+    ) {
+        return pointQueryService.getPoints(page, perPage);
+    }
+}
