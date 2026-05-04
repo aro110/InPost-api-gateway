@@ -1,5 +1,6 @@
 package pl.inpost.gateway.infrastructure.inpost;
 
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -21,6 +22,7 @@ class HttpLockerClient implements LockerClient {
     }
 
     @Override
+    @CircuitBreaker(name = "inpostPoints")
     public InPostPointsResponse getPoints(int page, int perPage) {
         try {
             return restClient.get()

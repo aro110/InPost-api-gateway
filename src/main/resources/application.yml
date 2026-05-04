@@ -15,3 +15,14 @@ inpost:
     connect-timeout: 2s
     read-timeout: 3s
     cache-ttl: 5m
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      inpostPoints:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 2
