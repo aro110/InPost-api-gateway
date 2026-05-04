@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: inpost-api-gateway
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+inpost:
+  points-api:
+    base-url: https://api-global-points.easypack24.net
+    path: /v1/points
+    connect-timeout: 2s
+    read-timeout: 3s
+    cache-ttl: 5m
