@@ -8,6 +8,14 @@ management:
       exposure:
         include: health,info,metrics
 
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
 inpost:
   points-api:
     base-url: https://api-global-points.easypack24.net
