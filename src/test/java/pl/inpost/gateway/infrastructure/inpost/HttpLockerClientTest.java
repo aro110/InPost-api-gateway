@@ -9,6 +9,7 @@ import org.springframework.cloud.contract.wiremock.AutoConfigureWireMock;
 import org.springframework.test.context.TestPropertySource;
 import pl.inpost.gateway.infrastructure.inpost.dto.InPostPointsResponse;
 
+import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.badRequest;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
@@ -19,7 +20,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
 @AutoConfigureWireMock(port = 0)
-@TestPropertySource(properties = "inpost.points-api.base-url=http://localhost:${wiremock.server.port}")
+@TestPropertySource(properties = {
+        "inpost.points-api.base-url=http://localhost:${wiremock.server.port}",
+        "inpost.points-api.read-timeout=100ms"
+})
 class HttpLockerClientTest {
 
     @Autowired
@@ -77,5 +81,17 @@ class HttpLockerClientTest {
         assertThatThrownBy(() -> lockerClient.getPoints(1, 25))
                 .isInstanceOf(InvalidUpstreamRequestException.class)
                 .hasMessage("InPost API rejected gateway request with status 400");
+    }
+
+    @Test
+    void reportsUpstreamFailureWhenInPostResponseTimesOut() {
+        WireMock.stubFor(get(urlPathEqualTo("/v1/points"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withFixedDelay(500)));
+
+        assertThatThrownBy(() -> lockerClient.getPoints(1, 25))
+                .isInstanceOf(UpstreamServiceException.class)
+                .hasMessage("Could not fetch points from InPost API");
     }
 }
