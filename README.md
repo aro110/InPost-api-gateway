@@ -51,6 +51,32 @@ http://localhost:8080/swagger-ui.html
 http://localhost:8080/actuator/health
 ```
 
+Demo evidence:
+
+Swagger UI exposes the points endpoint and query parameters:
+
+![Swagger points endpoint](assets/screenshots/swagger-points-endpoint.png)
+
+Swagger UI documents the expected success and error responses:
+
+![Swagger error responses](assets/screenshots/swagger-error-responses.png)
+
+Swagger UI exposes the response schemas:
+
+![Swagger response schemas](assets/screenshots/swagger-response-schemas.png)
+
+The application fetches and returns real InPost API data:
+
+![curl real InPost data](assets/screenshots/curl-real-inpost-data.png)
+
+Invalid pagination is rejected with a structured `400 Bad Request` response:
+
+![curl validation error](assets/screenshots/curl-validation-error.png)
+
+The Actuator health endpoint confirms that the running application is healthy:
+
+![curl actuator health](assets/screenshots/curl-actuator-health.png)
+
 ## Technologies
 
 - **Java 21** - modern LTS Java baseline and virtual thread support.
