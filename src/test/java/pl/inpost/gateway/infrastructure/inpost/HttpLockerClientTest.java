@@ -9,11 +9,13 @@ import org.springframework.cloud.contract.wiremock.AutoConfigureWireMock;
 import org.springframework.test.context.TestPropertySource;
 import pl.inpost.gateway.infrastructure.inpost.dto.InPostPointsResponse;
 
+import static com.github.tomakehurst.wiremock.client.WireMock.badRequest;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
 @AutoConfigureWireMock(port = 0)
@@ -65,5 +67,15 @@ class HttpLockerClientTest {
         assertThat(response.items()).hasSize(1);
         assertThat(response.items().getFirst().name()).isEqualTo("KRA012");
         WireMock.verify(getRequestedFor(urlPathEqualTo("/v1/points")));
+    }
+
+    @Test
+    void reportsInvalidUpstreamRequestWhenInPostRejectsGatewayRequest() {
+        WireMock.stubFor(get(urlPathEqualTo("/v1/points"))
+                .willReturn(badRequest()));
+
+        assertThatThrownBy(() -> lockerClient.getPoints(1, 25))
+                .isInstanceOf(InvalidUpstreamRequestException.class)
+                .hasMessage("InPost API rejected gateway request with status 400");
     }
 }

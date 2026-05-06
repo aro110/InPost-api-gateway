@@ -24,6 +24,9 @@ class OpenApiConfigurationTest {
         mockMvc.perform(get("/v3/api-docs").accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.info.title").value("InPost API Gateway"))
-                .andExpect(jsonPath("$.paths['/api/v1/points'].get.tags", hasItem("Points")));
+                .andExpect(jsonPath("$.paths['/api/v1/points'].get.tags", hasItem("Points")))
+                .andExpect(jsonPath("$.paths['/api/v1/points'].get.responses.400.description").value("Invalid request parameters"))
+                .andExpect(jsonPath("$.paths['/api/v1/points'].get.responses.502.description").value("InPost API request failed"))
+                .andExpect(jsonPath("$.paths['/api/v1/points'].get.responses.503.description").value("InPost API is temporarily unavailable"));
     }
 }

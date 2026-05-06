@@ -2,6 +2,8 @@ package pl.inpost.gateway.api;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -27,6 +29,12 @@ class PointController {
 
     @GetMapping
     @Operation(summary = "Get paginated InPost points")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Points loaded successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request parameters"),
+            @ApiResponse(responseCode = "502", description = "InPost API request failed"),
+            @ApiResponse(responseCode = "503", description = "InPost API is temporarily unavailable")
+    })
     PointsResponse getPoints(
             @Parameter(description = "Page number, starting from 1")
             @RequestParam(defaultValue = "1") @Min(1) int page,

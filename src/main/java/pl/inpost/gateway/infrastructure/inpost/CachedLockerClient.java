@@ -18,7 +18,7 @@ class CachedLockerClient implements LockerClient {
     }
 
     @Override
-    @Cacheable(cacheNames = CacheNames.INPOST_POINTS, key = "@pointsCacheKeyFactory.from(#page, #perPage)")
+    @Cacheable(cacheNames = CacheNames.INPOST_POINTS, key = "@pointsCacheKeyFactory.from(#page, #perPage)", sync = true)
     public InPostPointsResponse getPoints(int page, int perPage) {
         return delegate.getPoints(page, perPage);
     }

@@ -1,6 +1,9 @@
 spring:
   application:
     name: inpost-api-gateway
+  threads:
+    virtual:
+      enabled: true
 
 management:
   endpoints:
@@ -34,3 +37,7 @@ resilience4j:
         failure-rate-threshold: 50
         wait-duration-in-open-state: 30s
         permitted-number-of-calls-in-half-open-state: 2
+        record-exceptions:
+          - pl.inpost.gateway.infrastructure.inpost.UpstreamServiceException
+        ignore-exceptions:
+          - pl.inpost.gateway.infrastructure.inpost.InvalidUpstreamRequestException

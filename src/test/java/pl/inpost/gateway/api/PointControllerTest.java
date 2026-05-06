@@ -8,6 +8,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import pl.inpost.gateway.api.model.PointsResponse;
 import pl.inpost.gateway.application.PointQueryService;
+import pl.inpost.gateway.infrastructure.inpost.InvalidUpstreamRequestException;
 
 import java.util.List;
 
@@ -48,5 +49,15 @@ class PointControllerTest {
                         .param("page", "0")
                         .param("perPage", "10"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void returnsBadGatewayWhenUpstreamRejectsGatewayRequest() throws Exception {
+        when(pointQueryService.getPoints(1, 25))
+                .thenThrow(new InvalidUpstreamRequestException("InPost API rejected gateway request"));
+
+        mockMvc.perform(get("/api/v1/points"))
+                .andExpect(status().isBadGateway())
+                .andExpect(jsonPath("$.title").value("InPost API rejected gateway request"));
     }
 }

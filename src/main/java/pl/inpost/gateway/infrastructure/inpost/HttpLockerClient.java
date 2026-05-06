@@ -28,6 +28,11 @@ class HttpLockerClient implements LockerClient {
             return restClient.get()
                     .uri(pointsUri(page, perPage))
                     .retrieve()
+                    .onStatus(status -> status.is4xxClientError(), (request, response) -> {
+                        throw new InvalidUpstreamRequestException(
+                                "InPost API rejected gateway request with status " + response.getStatusCode().value()
+                        );
+                    })
                     .body(InPostPointsResponse.class);
         } catch (RestClientException exception) {
             throw new UpstreamServiceException("Could not fetch points from InPost API", exception);
